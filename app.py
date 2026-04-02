@@ -300,6 +300,20 @@ def login():
             return "Invalid login"
 
     return render_template("login.html")
+
+@app.route("/register", methods=["GET","POST"])
+def register():
+
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+
+        # Simple registration flow; in real app, save to DB + hash password
+        session["user"] = username
+        return redirect("/")
+
+    return render_template("register.html")
+
 @app.route("/logout")
 def logout():
     session.pop("user", None)

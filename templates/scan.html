@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AI QR Scanner</title>
+    <title>Smart QR Scanner</title>
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,87 +13,219 @@
     <script src="https://unpkg.com/html5-qrcode"></script>
 
     <style>
-        /* 🌌 Background */
         body {
             margin: 0;
-            background: radial-gradient(circle at center, #020617, #000);
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
             color: white;
-            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
         }
 
-        /* 🔲 Moving Grid */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 🔮 Mystical Orbs */
         body::before {
-            content: "";
+            content: '';
             position: fixed;
-            width: 200%;
-            height: 200%;
+            width: 100%;
+            height: 100%;
             background-image:
-                linear-gradient(rgba(0,255,255,0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,255,255,0.04) 1px, transparent 1px);
-            background-size: 60px 60px;
-            animation: moveGrid 12s linear infinite;
+                radial-gradient(circle at 25% 25%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(255, 255, 0, 0.1) 0%, transparent 50%);
+            animation: orbFloat 18s ease-in-out infinite;
             z-index: -1;
         }
 
-        @keyframes moveGrid {
-            0% { transform: translate(0,0); }
-            100% { transform: translate(-60px,-60px); }
+        @keyframes orbFloat {
+            0%, 100% { opacity: 0.4; transform: scale(1) rotate(0deg); }
+            33% { opacity: 0.7; transform: scale(1.2) rotate(120deg); }
+            66% { opacity: 0.5; transform: scale(0.9) rotate(240deg); }
         }
 
-        /* 🤖 Scanner Card */
-        .scanner-card {
-            max-width: 420px;
-            margin: auto;
-            margin-top: 60px;
-            padding: 25px;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(0,255,255,0.4);
-            box-shadow: 0 0 30px rgba(0,255,255,0.5);
-            text-align: center;
+        /* Navbar */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
         }
 
-        /* 🔍 Scanner Frame */
-        #reader {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            border: 2px solid cyan;
-        }
-
-        /* 🟢 Scanning Line Animation */
-        .scan-line {
-            position: absolute;
-            width: 100%;
-            height: 3px;
-            background: cyan;
-            animation: scanMove 2s infinite;
-        }
-
-        @keyframes scanMove {
-            0% { top: 0; }
-            100% { top: 100%; }
-        }
-
-        /* 🎯 Title */
-        .title {
+        .navbar-brand {
+            font-weight: 700;
             text-shadow: 0 0 15px cyan;
+            font-size: 1.5rem;
         }
 
-        /* 📊 Result Box */
-        .result-box {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 10px;
-            background: rgba(0,255,255,0.1);
-            border: 1px solid cyan;
-            font-weight: bold;
+        /* Main Card */
+        .scanner-card {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            box-shadow:
+                0 0 40px rgba(0, 255, 255, 0.2),
+                inset 0 0 40px rgba(0, 255, 255, 0.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* 🔘 Buttons */
-        .btn-custom {
-            margin-top: 10px;
+        .scanner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Title */
+        .title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-shadow: 0 0 20px cyan, 0 0 40px cyan;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #00ffff, #0080ff, #8000ff, #ff0080);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.3); }
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            color: #b8c5d6;
+        }
+
+        /* Scanner Box */
+        #reader {
+            margin: 30px auto;
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 15px;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(0, 128, 255, 0.1));
+            border-image: linear-gradient(45deg, cyan, blue, purple) 1;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+            max-width: 350px;
+        }
+
+        #reader::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, cyan, blue, purple, cyan);
+            border-radius: 23px;
+            z-index: -1;
+            animation: borderGlow 2s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Status Indicator */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            margin-top: 20px;
+            font-weight: 600;
+            color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        }
+
+        .status-indicator.scanning {
+            background: rgba(255, 165, 0, 0.1);
+            border-color: rgba(255, 165, 0, 0.3);
+            color: #ffa500;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.2);
+        }
+
+        .status-indicator.success {
+            background: rgba(0, 255, 0, 0.1);
+            border-color: rgba(0, 255, 0, 0.3);
+            color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .scanner-card {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .title {
+                font-size: 1.8rem;
+            }
+
+            #reader {
+                max-width: 280px;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 255, 0.7);
         }
 
     </style>
@@ -101,26 +233,41 @@
 
 <body>
 
-<!-- 🔝 NAVBAR -->
-<nav class="navbar navbar-dark bg-dark shadow">
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark">
     <div class="container-fluid">
-        <span class="navbar-brand">📦 WMS Scanner</span>
+        <span class="navbar-brand">
+            <i class="bi bi-boxes"></i> WMS Scanner
+        </span>
 
         <div>
-            <a href="/" class="btn btn-outline-light btn-sm">Home</a>
-            <a href="/inventory" class="btn btn-outline-light btn-sm">Inventory</a>
+            <a href="/" class="btn btn-outline-info btn-sm me-2">
+                <i class="bi bi-house"></i> Home
+            </a>
+            <a href="/inventory" class="btn btn-outline-info btn-sm">
+                <i class="bi bi-list-ul"></i> Inventory
+            </a>
         </div>
     </div>
 </nav>
 
-<!-- 🔥 MAIN SCANNER -->
+<!-- SCANNER UI -->
 <div class="scanner-card">
 
-    <h3 class="title">🤖 WMS Scanner</h3>
+    <h3 class="title">
+        <i class="bi bi-qr-code-scan"></i> Smart QR Scanner
+    </h3>
+
+    <p class="subtitle">
+        <i class="bi bi-camera"></i> Position QR code within the scanning area
+    </p>
 
     <div id="reader"></div>
 
-    
+    <div id="status-indicator" class="status-indicator scanning pulse">
+        <i class="bi bi-camera-video"></i>
+        <span>Initializing camera...</span>
+    </div>
 
 </div>
 
@@ -128,23 +275,30 @@
 let scanner;
 
 function startScanner() {
+    const statusIndicator = document.getElementById('status-indicator');
+
     scanner = new Html5QrcodeScanner("reader", {
         fps: 10,
-        qrbox: 250
+        qrbox: { width: 250, height: 250 }
     });
 
     scanner.render(onScanSuccess, onScanError);
+
+    // Update status when scanner is ready
+    setTimeout(() => {
+        statusIndicator.className = 'status-indicator';
+        statusIndicator.innerHTML = '<i class="bi bi-eye"></i><span>Ready to scan</span>';
+    }, 2000);
 }
 
 function onScanSuccess(decodedText) {
+    const statusIndicator = document.getElementById('status-indicator');
 
     scanner.clear();
 
-    // 🔊 Beep Sound
-    new Audio("https://www.soundjay.com/buttons/sounds/beep-01a.mp3").play();
-
-    document.getElementById("result").innerHTML =
-        "✅ Scanned: " + decodedText;
+    // Show success state
+    statusIndicator.className = 'status-indicator success';
+    statusIndicator.innerHTML = '<i class="bi bi-check-circle"></i><span>QR Code detected!</span>';
 
     fetch('/api/scan', {
         method: 'POST',
@@ -156,18 +310,15 @@ function onScanSuccess(decodedText) {
         setTimeout(() => {
             alert(data.message + " (" + data.new_status + ")");
             window.location.href = "/inventory";
-        }, 800);
+        }, 1000);
     });
 }
 
-function onScanError(error) {}
-
-function restartScanner() {
-    document.getElementById("result").innerHTML = "🔍 Restarting...";
-    startScanner();
+function onScanError(error) {
+    // Optional: handle scan errors silently or with minimal feedback
 }
 
-// Start initially
+// Start scanner
 startScanner();
 </script>
 

@@ -8,18 +8,29 @@
 
     <style>
         body {
-            background: linear-gradient(135deg, #020617, #0f172a);
+            margin: 0;
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
             color: white;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .container-box {
             margin: 40px auto;
             padding: 25px;
             border-radius: 15px;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
             border: 1px solid rgba(0,255,255,0.3);
-            box-shadow: 0 0 25px rgba(0,255,255,0.3);
+            box-shadow: 0 0 30px rgba(0,255,255,0.2);
         }
 
         table {
@@ -32,6 +43,8 @@
 
         tr:hover {
             background: rgba(0,255,255,0.1);
+            transform: scale(1.01);
+            transition: all 0.2s ease;
         }
 
         .status-in {
@@ -46,6 +59,34 @@
 
         .btn-sm {
             margin: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sm:hover {
+            transform: translateY(-1px);
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: white;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #00ffff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 255, 255, 0.25);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
         }
 
         .title {
